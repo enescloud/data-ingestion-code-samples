@@ -1,0 +1,51 @@
+{
+  "description": "Comprehensive Health Check Endpoint",
+  "context": "Chapter 6 - Observability That Actually Helps",
+  "notes": [
+    "This is not just a 200 OK response",
+    "It's a complete dashboard of service state",
+    "Includes infrastructure, performance, and operational metrics",
+    "Used by load balancers, monitoring systems, and ops teams"
+  ],
+  "endpoint": "GET /health",
+  "response": {
+    "status": "healthy",
+    "timestamp": "2025-10-01T10:30:00Z",
+    "checks": {
+      "database": {
+        "status": "healthy",
+        "responseTime": "45ms"
+      },
+      "redis": {
+        "status": "healthy",
+        "memoryUsage": "2.1GB"
+      },
+      "rabbitmq": {
+        "status": "healthy",
+        "queueDepth": 1250
+      },
+      "diskSpace": {
+        "status": "healthy",
+        "usage": "67%"
+      }
+    },
+    "performance": {
+      "jobsProcessedLastHour": 145000,
+      "averageJobDuration": "2.3s",
+      "errorRate": "0.02%"
+    }
+  },
+  "benefits": [
+    "Load balancers can detect unhealthy instances",
+    "Monitoring tools get structured health data",
+    "Ops team gets instant system overview",
+    "Automated alerts based on thresholds",
+    "Debugging starts with health check, not logs"
+  ],
+  "possibleStates": {
+    "healthy": "All systems operational",
+    "degraded": "Some non-critical issues (e.g., high queue depth)",
+    "unhealthy": "Critical failures (e.g., database unreachable)"
+  }
+}
+
